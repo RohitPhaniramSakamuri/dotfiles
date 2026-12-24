@@ -1,0 +1,12 @@
+[Unit]
+Description=Show the bar when the battery is low
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionEnvironment=WAYLAND_DISPLAY
+
+[Service]
+ExecStart=%h/.config/waybar/bar.sh watch
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target

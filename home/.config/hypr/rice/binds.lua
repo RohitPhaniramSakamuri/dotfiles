@@ -4,7 +4,7 @@
 local mod = "SUPER"
 local function run(keys, cmd, desc) hl.bind(keys, hl.dsp.exec_cmd(cmd), { description = desc }) end
 
-run(mod .. " + B",         "pkill -USR1 -x waybar", "Bar: Hide or show the bar | waybar, panel, top, taskbar")
+run(mod .. " + B",         "~/.config/waybar/bar.sh toggle", "Bar: Show or hide the bar | waybar, panel, top, taskbar, battery")
 run(mod .. " + N",         "swaync-client -t -sw", "Bar: Notifications | swaync, alerts, messages, do not disturb")
 run(mod .. " + W",         "waypaper",          "Look: Pick a wallpaper | background, theme, colours, image")
 run(mod .. " + CTRL + W",  "waypaper --random", "Look: Random wallpaper | background, theme, colours, shuffle")

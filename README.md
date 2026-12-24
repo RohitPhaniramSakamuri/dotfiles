@@ -107,6 +107,7 @@ Inspired by [Alan-J-Bibins/dotfiles](https://github.com/Alan-J-Bibins/dotfiles),
 - **Wallpapers:** put images in `~/Pictures/Wallpapers`. A random one is chosen at each login. The kit saves only `City-Rain.png`.
 - **Shortcut map:** `rice/keys.py` reads Hyprland's live shortcuts, so new ones appear by themselves. Give each one a description: `"Section: What it does | extra, search, words"`. Shortcuts that belong to apps are in `rice/keys-extra.json`.
 - **Login screen:** `~/.config/sddm-rice/install.sh` installs it; add `undo` for the plain one. It follows the wallpaper through `/var/lib/sddm-rice`.
+- **Bar:** off by default to spare the OLED. `~/.config/waybar/bar.sh` shows it when the battery is at 20% or less; `Super+B` overrides it either way.
 - **RTX sleep:** Waybar's own brightness module kept the RTX awake, so the bar uses `~/.config/waybar/brightness.sh`. The bar and popup services, and small apps started with `~/.local/bin/on-radeon`, are kept on the Radeon for the same reason.
 - **Automatic lock:** `hypridle` dims the screen after 4 minutes, locks after 7 and turns it off after 8. Times are in `~/.config/hypr/hypridle.conf`. Stuck lock screen: `Ctrl+Alt+F3`, log in, `pkill -USR1 hyprlock`.
 
@@ -119,14 +120,14 @@ Inspired by [Alan-J-Bibins/dotfiles](https://github.com/Alan-J-Bibins/dotfiles),
 | `Super+Shift+M/U/I/O`, `Super+Alt+S` | Send the window to that drawer |
 | `Super+Shift+S` / `Print` | Screenshot an area / everything |
 | `Super+Shift+V` / `Super+.` / `Super+Shift+C` | Clipboard history / emoji / pick a colour |
-| `Super+N` / `Super+B` | Notifications / hide the bar |
+| `Super+N` / `Super+B` | Notifications / show or hide the bar |
 | `Super+L` / `Super+X` / `Super+Shift+Alt+M` | Lock / power menu / log out |
 | `Super+Shift+P` or `Fn+Q` | Switch power mode |
 | Copilot key or `Super+/` | Searchable map of every shortcut |
 
 ### Services
 - **System:** bluetooth, NetworkManager, sddm, power-profiles-daemon, nvidia-powerd, cups, fstrim.timer, systemd-timesyncd, legion-kbd-rgb-firmware (socket and shutdown).
-- **User:** easyeffects, legion-kbd-rgb, PipeWire, waybar, swaync, swayosd, cliphist, hyprpolkitagent, hypridle.
+- **User:** easyeffects, legion-kbd-rgb, PipeWire, bar-auto, swaync, swayosd, cliphist, hyprpolkitagent, hypridle.
 
 ### Packages (`lists/`)
 - `packages.txt`: everything you installed on purpose. `aur.txt`: Google Chrome and the AUR parts of the rice. `all-versions.txt`: exact versions of everything, for reference.

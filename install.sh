@@ -8,7 +8,7 @@ K=$(cd "$(dirname "$(readlink -f "$0")")" && pwd); cd "$K" || exit 1
 [ "$EUID" -ne 0 ] || { echo 'Run as your normal user, without sudo.'; exit 1; }
 die() { echo "FAILED  $*"; exit 1; }
 SERVICES=(bluetooth NetworkManager sddm power-profiles-daemon nvidia-powerd fstrim.timer cups.socket cups.path systemd-timesyncd)
-RICE=(waybar swaync swayosd cliphist hyprpolkitagent hypridle)
+RICE=(bar-auto swaync swayosd cliphist hyprpolkitagent hypridle)
 RGB=$HOME/arch-migration/legion-kbd-rgb/linux
 
 # Fan driver and keyboard lights: from the offline archive, or the same exact versions from GitHub

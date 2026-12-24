@@ -61,7 +61,7 @@ local menu        = "rofi -show drun"
 hl.on("hyprland.start", function () 
 --   hl.exec_cmd(terminal)
 --   hl.exec_cmd("nm-applet")
-  -- waybar is started by systemd (see rice/autostart.lua); starting it here too gives two bars
+  -- Do not start waybar here: ~/.config/waybar/bar.sh decides when it shows
 end)
 
 -------------------------------
