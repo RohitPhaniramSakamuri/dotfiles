@@ -1,0 +1,8 @@
+bibata-cursor-theme-bin
+google-chrome
+oh-my-posh-bin
+onlyoffice-bin
+pear-desktop-bin
+wallust
+waypaper
+wlogout

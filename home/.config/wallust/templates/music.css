@@ -1,0 +1,25 @@
+/* YouTube Music in the wallpaper's colours. Written by wallust: edit ~/.config/wallust/templates/music.css instead */
+html:root, html[dark], html {
+  --bg: {{background}}; --fg: {{foreground}}; --accent: {{color12}}; --accent2: {{color13}};
+  --ytmusic-general-background: var(--bg) !important; --ytmusic-background: var(--bg) !important;
+  --yt-spec-general-background-a: var(--bg) !important; --yt-spec-base-background: var(--bg) !important;
+  --yt-spec-themed-blue: var(--accent) !important; --yt-spec-call-to-action: var(--accent) !important;
+  --ytmusic-play-button-background-color: var(--accent) !important;
+  --paper-slider-active-color: var(--accent) !important; --paper-slider-knob-color: var(--accent) !important;
+  --paper-progress-active-color: var(--accent) !important;
+}
+* { font-family: "Inter", "Noto Sans", sans-serif !important; }
+yt-icon, tp-yt-iron-icon { font-family: initial !important; }
+body, ytmusic-app, ytmusic-app-layout, ytmusic-browse-response, ytmusic-search-page, ytmusic-player-page,
+#nav-bar-background, #player-bar-background, #guide-wrapper, #mini-guide-background, #guide-content,
+ytmusic-nav-bar, ytmusic-player-bar { background: var(--bg) !important; border-color: transparent !important; }
+.background-gradient, ytmusic-browse-response[has-background] #background { background-image: none !important; }
+ytmusic-player-bar { border-radius: 16px 16px 0 0 !important; border-top: 1px solid color-mix(in srgb, var(--accent) 45%, transparent) !important; }
+ytmusic-guide-entry-renderer[active] tp-yt-paper-item { background: color-mix(in srgb, var(--accent) 20%, transparent) !important; border-radius: 12px !important; }
+ytmusic-guide-entry-renderer[active] .title, .title.ytmusic-player-bar { color: var(--accent) !important; }
+ytmusic-search-box #input-box, .search-container { border-radius: 14px !important; }
+ytmusic-two-row-item-renderer img, .song-image img, ytmusic-player-bar img, #song-image img { border-radius: 12px !important; }
+ytmusic-chip-cloud-chip-renderer a { border-radius: 12px !important; }
+ytmusic-chip-cloud-chip-renderer[is-selected] a { background: var(--accent) !important; color: var(--bg) !important; }
+::-webkit-scrollbar { width: 8px !important; } ::-webkit-scrollbar-thumb { background: var(--accent) !important; border-radius: 8px !important; }
+.immersive-background, ytmusic-browse-response #background, ytmusic-fullbleed-thumbnail-renderer[is-background] { display: none !important; }

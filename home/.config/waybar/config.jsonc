@@ -1,0 +1,25 @@
+{
+  "layer": "top", "position": "top", "spacing": 10, "margin-top": 5, "reload_style_on_change": false,
+  "modules-left": ["custom/power", "hyprland/workspaces"],
+  "modules-center": ["hyprland/window"],
+  "modules-right": ["mpris", "tray", "group/system", "custom/notifications", "clock"],
+  "custom/power": { "format": "\uf303", "tooltip-format": "Power menu", "on-click": "~/.config/wlogout/open.sh" },
+  "hyprland/workspaces": {
+    "persistent-workspaces": { "*": 3 }, "show-special": false,
+    "on-scroll-up": "hyprctl dispatch \"hl.dsp.focus({ workspace = 'e-1' })\"",
+    "on-scroll-down": "hyprctl dispatch \"hl.dsp.focus({ workspace = 'e+1' })\""
+  },
+  "hyprland/window": { "format": "{title}", "max-length": 50, "separate-outputs": true },
+  "mpris": {
+    "format": "\uf001  {dynamic}", "format-paused": "\uf04c  {dynamic}", "dynamic-order": ["title", "artist"], "dynamic-len": 32,
+    "on-click": "playerctl play-pause", "on-click-right": "hyprctl dispatch \"hl.dsp.workspace.toggle_special('m')\"", "tooltip-format": "{title}\n{artist}\n{album}"
+  },
+  "tray": { "spacing": 10, "icon-size": 16 },
+  "group/system": { "orientation": "inherit", "modules": ["pulseaudio", "custom/brightness", "battery", "power-profiles-daemon"] },
+  "pulseaudio": { "format": "{icon} {volume}%", "format-muted": "\ueee8", "format-icons": { "headphone": "\uf025", "headset": "\uf025", "default": ["\uf026", "\uf027", "\uf028"] }, "on-click": "~/.local/bin/on-radeon pavucontrol", "on-scroll-up": "swayosd-client --output-volume +2 --max-volume 100", "on-scroll-down": "swayosd-client --output-volume -2" },
+  "custom/brightness": { "exec": "~/.config/waybar/brightness.sh", "interval": 10, "signal": 8, "format": "\uf185 {}%", "tooltip": false, "on-scroll-up": "swayosd-client --brightness +2 --device 'amdgpu_bl*'; pkill -RTMIN+8 -x waybar", "on-scroll-down": "swayosd-client --brightness -2 --min-brightness 2 --device 'amdgpu_bl*'; pkill -RTMIN+8 -x waybar" },
+  "battery": { "bat": "BAT1", "adapter": "ACAD", "states": { "warning": 30, "critical": 15 }, "format": "{icon} {capacity}%", "format-charging": "\uf0e7 {capacity}%", "format-plugged": "\uf1e6 {capacity}%", "format-icons": ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"], "tooltip-format": "{timeTo}\n{power} W" },
+  "power-profiles-daemon": { "format": "{icon}", "tooltip-format": "Power mode: {profile}\nClick to change", "tooltip": true, "format-icons": { "default": "\uf24e", "performance": "\uf135", "balanced": "\uf24e", "power-saver": "\uf06c" } },
+  "custom/notifications": { "exec": "swaync-client -swb", "return-type": "json", "format": "{icon}", "format-icons": { "default": "\uf0f3", "none": "\uf0a2", "notification": "\uf0f3", "dnd-none": "\uf1f6", "dnd-notification": "\uf1f6" }, "on-click": "swaync-client -t -sw", "on-click-right": "swaync-client -d -sw", "tooltip": false },
+  "clock": { "format": "{:%I:%M %p}", "tooltip-format": "<tt>{calendar}</tt>", "format-alt": "{:%a %d %b}" }
+}

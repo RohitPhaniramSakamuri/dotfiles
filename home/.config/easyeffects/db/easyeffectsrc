@@ -1,0 +1,5 @@
+[StreamInputs]
+inputDevice=bluez_input.40:72:18:2E:D6:66
+
+[StreamOutputs]
+outputDevice=bluez_output.40_72_18_2E_D6_66.1

@@ -1,0 +1,19 @@
+# Colours from the wallpaper. Inspired by github.com/Alan-J-Bibins/dotfiles
+backend = "fastresize"
+color_space = "lab"
+palette = "dark16"
+check_contrast = true
+
+[templates]
+hypr      = { template = "hypr.lua",      target = "~/.config/hypr/rice/colors.lua" }
+hyprlock  = { template = "hyprlock.conf", target = "~/.config/hypr/colors-hyprlock.conf" }
+kitty     = { template = "kitty.conf",    target = "~/.config/kitty/colors.conf" }
+rofi      = { template = "rofi.rasi",     target = "~/.config/rofi/colors.rasi" }
+waybar    = { template = "gtk.css",       target = "~/.config/waybar/colors.css" }
+swaync    = { template = "gtk.css",       target = "~/.config/swaync/colors.css" }
+swayosd   = { template = "gtk.css",       target = "~/.config/swayosd/colors.css" }
+wlogout   = { template = "gtk.css",       target = "~/.config/wlogout/colors.css" }
+zathura   = { template = "zathura",       target = "~/.config/zathura/colors" }
+music     = { template = "music.css",     target = "~/.config/youtube-music-theme.css" }
+keys      = { template = "gtk.css",       target = "~/.config/hypr/rice/colors-keys.css" }
+login     = { template = "login.conf",    target = "~/.config/sddm-rice/theme.conf.user" }

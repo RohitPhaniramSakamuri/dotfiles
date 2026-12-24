@@ -1,0 +1,23 @@
+configuration {
+    modes: "drun,window";
+    show-icons: true;
+    icon-theme: "Papirus-Dark";
+    terminal: "kitty";
+    display-drun: "Apps";
+    display-window: "Windows";
+    drun-display-format: "{name}";
+    click-to-exit: true;
+}
+@import "colors.rasi"
+* { font: "Inter 12"; background-color: transparent; text-color: @foreground; }
+window { width: 560px; background-color: @bg-glass; border: 1px; border-color: @color11; border-radius: 14px; }
+mainbox { padding: 12px; spacing: 10px; }
+inputbar { children: [ entry ]; padding: 10px 14px; border: 0 0 1px 0; border-color: @color11; }
+entry { placeholder: "Search"; placeholder-color: @color8; text-color: @color13; }
+listview { lines: 8; columns: 1; spacing: 4px; dynamic: true; scrollbar: false; border: 0; }
+element { padding: 8px 10px; spacing: 12px; border-radius: 10px; children: [ element-icon, element-text ]; }
+element-icon { size: 26px; background-color: transparent; }
+element-text { vertical-align: 0.5; background-color: transparent; text-color: inherit; }
+element normal.normal, element alternate.normal, element normal.active, element alternate.active, element normal.urgent, element alternate.urgent { background-color: transparent; text-color: @foreground; }
+element selected.normal, element selected.active, element selected.urgent { background-color: @color12; text-color: @background; }
+message { padding: 8px; } textbox { text-color: @foreground; }

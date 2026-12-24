@@ -1,0 +1,9 @@
+@import url("colors.css");
+* { font-family: "Inter"; font-size: 16px; background-image: none; box-shadow: none; transition: 150ms; }
+window { background-color: alpha(@background, 0.45); }
+button { color: @foreground; background-color: alpha(@background, 0.85); background-repeat: no-repeat; background-position: center 40%; background-size: 28%; border: 1px solid alpha(@color11, 0.6); border-radius: 16px; }
+button:hover, button:focus { background-color: alpha(@color12, 0.45); background-size: 32%; }
+#lock { background-image: url("/usr/share/wlogout/icons/lock.png"); }
+#logout { background-image: url("/usr/share/wlogout/icons/logout.png"); }
+#reboot { background-image: url("/usr/share/wlogout/icons/reboot.png"); }
+#shutdown { background-image: url("/usr/share/wlogout/icons/shutdown.png"); }

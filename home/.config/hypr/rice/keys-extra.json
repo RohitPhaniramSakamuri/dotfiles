@@ -1,0 +1,77 @@
+{
+  "Bar": [
+    ["Click the Arch logo", "Power menu | shut down, restart"],
+    ["Click the song", "Play or pause | music, media"],
+    ["Right-click the song", "Open the music drawer | youtube"],
+    ["Scroll on volume or brightness", "Change it | louder, dimmer, sound, screen"],
+    ["Click the volume", "Sound mixer | pavucontrol, output, headphones, speakers"],
+    ["Click the leaf, scales or rocket", "Switch power mode | battery, saver, balanced, performance"],
+    ["Click the bell", "Notifications | alerts"],
+    ["Right-click the bell", "Do not disturb | silence, mute notifications"],
+    ["Click the clock", "Show the date | calendar, day"]
+  ],
+  "Navigation": [["3-finger swipe left or right", "Change workspace | touchpad, gesture, trackpad"]],
+  "Power": [["Fn + Q", "Switch power mode | battery, saver, balanced, performance, fan, light on power button"]],
+  "Keyboard lights": [["Fn + Space", "Change the keyboard light setting | rgb, backlight"]],
+  "In the shortcut map": [
+    ["Type", "Search, even with typos | find, filter"],
+    ["Esc", "Clear the search, then close the map | exit"],
+    ["↑ ↓  Page Up  Page Down", "Scroll the list"]
+  ],
+  "In the terminal (Kitty)": [
+    ["Ctrl + Shift + C / V", "Copy / paste | clipboard"],
+    ["Ctrl + Shift + T / Q", "New tab / close tab"],
+    ["Ctrl + Shift + ← →", "Previous or next tab | switch"],
+    ["Ctrl + Shift + Enter", "New pane | split, window"],
+    ["Ctrl + Shift + ]", "Next pane | switch, split"],
+    ["Ctrl + Shift + L", "Change how panes are arranged | layout, split"],
+    ["Ctrl + Shift + W", "Close pane | split"],
+    ["Ctrl + Shift + + / −", "Bigger / smaller text | font size, zoom"],
+    ["Ctrl + Shift + ↑ ↓", "Scroll | history"],
+    ["Ctrl + Shift + /", "Search the terminal's history | find, scrollback"],
+    ["Ctrl + Shift + F5", "Reload Kitty's settings | config"]
+  ],
+  "At the prompt (Zsh)": [
+    ["→", "Accept the grey suggestion | autocomplete"],
+    ["Tab", "Complete a command or file | autocomplete"],
+    ["Ctrl + R", "Search old commands | history, fzf, find"],
+    ["Ctrl + T", "Find a file and insert its name | fzf, search"],
+    ["Alt + C", "Find a folder and go there | fzf, cd, directory"],
+    ["Ctrl + C", "Stop the running command | cancel, kill"],
+    ["Type z and part of a name", "Jump to a folder you've used | zoxide, cd, directory"]
+  ],
+  "In the screenshot editor (Satty)": [
+    ["Ctrl + C", "Copy the picture | clipboard"],
+    ["Ctrl + S", "Save to Pictures/Screenshots | file"],
+    ["Ctrl + Z / Ctrl + Y", "Undo / redo"]
+  ],
+  "In PDFs (Zathura)": [
+    ["J / K", "Next / previous page"],
+    ["+ / −", "Zoom in / out"],
+    ["A / S", "Fit the page / fit the width | zoom"],
+    ["/ then N", "Search, then next match | find"],
+    ["D", "Two pages side by side | dual"],
+    ["R", "Rotate"],
+    ["Ctrl + R", "Dark colours on or off | invert, night"],
+    ["Q", "Close | quit"]
+  ],
+  "In images (imv)": [
+    ["← →", "Previous / next image"],
+    ["↑ ↓", "Zoom in / out"],
+    ["F", "Fullscreen"],
+    ["Ctrl + R", "Rotate"],
+    ["T", "Slideshow"],
+    ["Q", "Close | quit"]
+  ],
+  "In videos (mpv)": [
+    ["Space", "Play or pause"],
+    ["← →", "Back / forward 5 seconds | seek, skip"],
+    ["↑ ↓", "Forward / back 1 minute | seek, skip"],
+    ["9 / 0", "Volume down / up | sound"],
+    ["[ / ]", "Slower / faster | speed"],
+    ["J / V", "Change subtitles / hide them | captions"],
+    ["#", "Change audio track | language"],
+    ["F", "Fullscreen"],
+    ["Q / Shift + Q", "Close / close and remember where you were | quit, resume"]
+  ]
+}

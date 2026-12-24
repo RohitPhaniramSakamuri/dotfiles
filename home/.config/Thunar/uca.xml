@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<actions><action><icon>kitty</icon><name>Open terminal here</name><unique-id>1735000000-1</unique-id><command>kitty --directory %f</command><description></description><patterns>*</patterns><startup-notify/><directories/></action></actions>

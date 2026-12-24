@@ -1,0 +1,4 @@
+include colors
+set recolor false
+set selection-clipboard clipboard
+set font "Inter 11"

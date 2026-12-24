@@ -1,0 +1,4 @@
+#!/bin/bash
+# Run an app on the Radeon only, so opening it doesn't wake the RTX. Usage: on-radeon pavucontrol
+export GSK_RENDERER=gl __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json VK_DRIVER_FILES=/usr/share/vulkan/icd.d/radeon_icd.json
+exec "$@"

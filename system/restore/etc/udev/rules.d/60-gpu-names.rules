@@ -1,0 +1,2 @@
+SUBSYSTEM=="drm", KERNEL=="card[0-9]", ATTRS{vendor}=="0x1002", ATTRS{device}=="0x150e", SYMLINK+="dri/amd-igpu"
+SUBSYSTEM=="drm", KERNEL=="card[0-9]", ATTRS{vendor}=="0x10de", ATTRS{device}=="0x2d58", SYMLINK+="dri/nvidia-dgpu"

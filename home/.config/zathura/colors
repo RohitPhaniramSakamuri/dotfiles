@@ -1,0 +1,8 @@
+set default-bg "#191A1B"
+set default-fg "#E5E8E9"
+set statusbar-bg "#191A1B"
+set statusbar-fg "#E5544B"
+set inputbar-bg "#191A1B"
+set inputbar-fg "#E5E8E9"
+set highlight-color "#728598"
+set highlight-active-color "#E5544B"

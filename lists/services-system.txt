@@ -1,0 +1,17 @@
+cups.path
+bluetooth.service
+cups.service
+getty@.service
+legion-kbd-rgb-firmware-shutdown.service
+NetworkManager-dispatcher.service
+NetworkManager-wait-online.service
+NetworkManager.service
+nvidia-powerd.service
+power-profiles-daemon.service
+sddm.service
+systemd-timesyncd.service
+cups.socket
+legion-kbd-rgb-firmware.socket
+systemd-userdbd.socket
+remote-fs.target
+fstrim.timer

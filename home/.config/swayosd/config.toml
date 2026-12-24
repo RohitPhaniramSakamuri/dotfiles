@@ -1,0 +1,4 @@
+[server]
+style = "/home/phani/.config/swayosd/style.css"
+max_volume = 100
+show_percentage = true

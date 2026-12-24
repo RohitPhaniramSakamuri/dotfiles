@@ -1,0 +1,13 @@
+window { background: alpha(@background, 0.82); color: @foreground; font-family: "Inter"; font-size: 14px; }
+searchentry { margin: 18px 22px 8px; padding: 8px 14px; font-size: 16px; border-radius: 12px; color: @foreground; background: alpha(@color11, 0.18); border: 1px solid alpha(@color11, 0.6); outline: none; box-shadow: none; }
+searchentry:focus-within { border-color: @color12; }
+scrolledwindow > viewport > box { padding: 0 22px 22px; }
+.section { color: @color12; font-weight: 700; font-size: 15px; margin: 18px 4px 8px; }
+.table { border: 1px solid alpha(@color11, 0.45); border-radius: 12px; background: alpha(@background, 0.4); }
+.row { padding: 7px 14px; border-bottom: 1px solid alpha(@color11, 0.18); }
+.row:last-child { border-bottom: none; }
+.row:hover { background: alpha(@color12, 0.12); }
+.cap { font-weight: 600; color: @color13; }
+.plus { opacity: 0.5; }
+.tag { opacity: 0.6; font-size: 12px; }
+.empty { margin: 60px; opacity: 0.7; }

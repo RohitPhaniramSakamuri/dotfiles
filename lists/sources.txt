@@ -1,0 +1,2 @@
+LenovoLegionLinux https://github.com/johnfanv2/LenovoLegionLinux.git e23ed93ad935914ebd8c47ea76e26cf5c024338f
+legion-kbd-rgb https://github.com/Rafalete-UCO/utils-legion-keyboard-rgb.git 51eaa7db76a443c592ee10caee7b52ecf9f44492

@@ -1,0 +1,7 @@
+[general]
+early-exit = true
+initial-tool = "arrow"
+copy-command = "wl-copy"
+output-filename = "~/Pictures/Screenshots/screenshot-%Y-%m-%d_%H-%M-%S.png"
+[font]
+family = "Inter"

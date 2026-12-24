@@ -1,0 +1,8 @@
+{
+  "positionX": "right", "positionY": "top", "layer": "overlay", "cssPriority": "user",
+  "control-center-margin-top": 8, "control-center-margin-bottom": 8, "control-center-margin-right": 8,
+  "control-center-width": 420, "notification-window-width": 400, "timeout": 8, "timeout-low": 4, "timeout-critical": 0,
+  "notification-icon-size": 48, "hide-on-action": true,
+  "widgets": ["title", "dnd", "mpris", "notifications"],
+  "widget-config": { "title": { "text": "Notifications", "clear-all-button": true, "button-text": "Clear" }, "dnd": { "text": "Do not disturb" }, "mpris": { "image-size": 80, "image-radius": 12 } }
+}

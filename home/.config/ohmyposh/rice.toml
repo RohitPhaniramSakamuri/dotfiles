@@ -1,0 +1,32 @@
+version = 3
+final_space = true
+[[blocks]]
+type = "prompt"
+alignment = "left"
+[[blocks.segments]]
+type = "path"
+style = "plain"
+foreground = "lightBlue"
+template = "{{ .Path }} "
+[blocks.segments.properties]
+style = "agnoster_short"
+max_depth = 3
+[[blocks.segments]]
+type = "git"
+style = "plain"
+foreground = "lightMagenta"
+template = "{{ .HEAD }}{{ if .Working.Changed }} *{{ end }}{{ if .Staging.Changed }} +{{ end }} "
+[blocks.segments.properties]
+fetch_status = true
+[[blocks]]
+type = "prompt"
+alignment = "left"
+newline = true
+[[blocks.segments]]
+type = "status"
+style = "plain"
+foreground = "lightGreen"
+foreground_templates = ["{{ if gt .Code 0 }}red{{ end }}"]
+template = "\u276f"
+[blocks.segments.properties]
+always_enabled = true
