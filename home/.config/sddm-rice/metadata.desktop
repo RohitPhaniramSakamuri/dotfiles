@@ -1,6 +1,6 @@
 [SddmGreeterTheme]
 Name=Rice
-Description=Matches the lock screen and follows the wallpaper
+Description=Random pick from four qylock themes (github.com/Darkkal44/qylock)
 Type=sddm-theme
 Version=1.0
 MainScript=Main.qml

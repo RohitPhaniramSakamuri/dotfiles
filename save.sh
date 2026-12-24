@@ -24,7 +24,7 @@ HOME_FILES=(.bashrc .bash_profile .config/hypr .config/kitty .config/systemd/use
   .config/nvim .config/fish .config/starship.toml .config/fastfetch .config/btop .config/cava .config/MangoHud .config/gtk-3.0 .config/gtk-4.0 .config/qt5ct .config/qt6ct .config/Kvantum
   .local/share/easyeffects .local/state/legion-kbd-rgb .local/state/caelestia
   .zshrc .config/wallust .config/waypaper .config/swayosd .config/wlogout .config/satty .config/zathura .config/ohmyposh .config/Thunar/uca.xml .config/xfce4/helpers.rc
-  .config/youtube-music-theme.css .config/sddm-rice .local/bin/on-radeon Pictures/Wallpapers/City-Rain.png)
+  .config/youtube-music-theme.css .config/sddm-rice .local/bin/on-radeon Pictures/Wallpapers)
 have=()
 for f in "${HOME_FILES[@]}"; do [ -e "$HOME/$f" ] && have+=("$f"); done
 rm -rf home.new && mkdir home.new && (cd "$HOME" && cp -a --parents "${have[@]}" "$K/home.new/") || { echo 'FAILED  home files'; exit 1; }

@@ -22,6 +22,7 @@ sources() {
 
 system() {
     [ "$(cat /sys/class/dmi/id/product_name)" = 83Q6 ] || die 'this is not the Legion 83Q6 the kit was made for'
+    [ "$(id -un)" = phani ] || die 'use the username phani; saved paths depend on it'
     [ "$(cat /sys/class/power_supply/ACAD/online)" = 1 ] || die 'plug in the charger first'
     ping -c1 -W5 archlinux.org >/dev/null 2>&1 || die 'no internet; connect with: nmtui'
     echo '== Packages =='
@@ -43,6 +44,8 @@ system() {
         local t; t=$(mktemp -d); git clone --depth 1 https://aur.archlinux.org/yay.git "$t/yay" && (cd "$t/yay" && makepkg -si) || die 'yay'
         rm -rf "$t"
     fi
+    # wlogout's signing key is kept here because key servers can hang; makepkg still checks the exact fingerprint
+    gpg --import lists/wlogout-key.asc || die 'wlogout signing key'
     [ ! -s lists/aur.txt ] || yay -S --needed $(cat lists/aur.txt) || die 'AUR packages'
     echo '== Drivers =='
     local k v; for k in /usr/lib/modules/*/pkgbase; do v=$(basename "$(dirname "$k")"); modinfo -k "$v" nvidia >/dev/null 2>&1 && echo "OK      NVIDIA for $v" || die "no NVIDIA driver for $v, do not restart yet"; done
@@ -82,7 +85,7 @@ check() {
     m=$(comm -23 <(cat lists/packages.txt lists/aur.txt | sort) <(pacman -Qq | sort) | paste -sd' '); t "all packages installed ${m:+(missing: $m)}" '[ -z "$m" ]'
     while read -r f; do t "/${f#./}" "cmp -s 'system/restore/$f' '/${f#./}'"; done < <(cd system/restore && find . -type f)
     # Skipped: easyeffectsrc changes with the output device, the others with every wallpaper
-    m=$(cd home && find . \( -type f -o -type l \) ! -name easyeffectsrc ! -name 'colors*' ! -name theme.conf.user ! -name mimeapps.list ! -name '*.pyc' ! -name youtube-music-theme.css ! -path './.config/hypr/wallpaper' ! -path './.config/waypaper/config.ini' -printf '%P\n' | while read -r f; do [ "$(readlink "$f")" = "$(readlink "$HOME/$f")" ] && { [ -L "$f" ] || cmp -s "$f" "$HOME/$f"; } || echo "$f"; done | paste -sd' '); t "home files match the kit ${m:+(changed since: $m)}" '[ -z "$m" ]'
+    m=$(cd home && find . \( -type f -o -type l \) ! -name easyeffectsrc ! -name 'colors*' ! -name mimeapps.list ! -name '*.pyc' ! -name youtube-music-theme.css ! -path './.config/hypr/wallpaper' ! -path './.config/waypaper/config.ini' -printf '%P\n' | while read -r f; do [ "$(readlink "$f")" = "$(readlink "$HOME/$f")" ] && { [ -L "$f" ] || cmp -s "$f" "$HOME/$f"; } || echo "$f"; done | paste -sd' '); t "home files match the kit ${m:+(changed since: $m)}" '[ -z "$m" ]'
     for f in "${SERVICES[@]}" legion-kbd-rgb-firmware.socket legion-kbd-rgb-firmware-shutdown.service; do t "service $f" "systemctl is-enabled $f"; done
     for f in legion-kbd-rgb easyeffects "${RICE[@]}"; do t "user service $f running" "systemctl --user is-active $f"; done
     for f in /usr/lib/modules/*/pkgbase; do v=$(basename "$(dirname "$f")"); t "NVIDIA + fan drivers for $v" "modinfo -k $v nvidia && modinfo -k $v legion-laptop"; done

@@ -2,12 +2,13 @@
 
 My daily setup: Hyprland with colours taken from the wallpaper, plus everything needed to rebuild it on this laptop.
 
-- **Look:** waybar, rofi, swaync, swayosd, hyprlock, wlogout and Kitty, all recoloured by `wallust` when the wallpaper changes. The SDDM login screen and YouTube Music follow it too.
+- **Look:** waybar, rofi, swaync, swayosd, hyprlock, wlogout and Kitty, all recoloured by `wallust` when the wallpaper changes. YouTube Music follows it too.
+- **Login screen:** a random pick from four animated [qylock](https://github.com/Darkkal44/qylock) themes: Pixel Sakura, Forest, The Last of Us and Man Bicycle.
 - **Shortcut map:** the Copilot key opens a searchable list of every shortcut, read live from Hyprland.
 - **Drawers:** hidden workspaces for music, the shortcut map and spare windows.
 - **Hardware:** the desktop runs on the Radeon while the RTX sleeps, with 10-bit colour, 165 Hz, VRR, fan sensors, keyboard lights and a battery charge limit.
 
-The look is inspired by [Alan-J-Bibins/dotfiles](https://github.com/Alan-J-Bibins/dotfiles).
+The look is inspired by [Alan-J-Bibins/dotfiles](https://github.com/Alan-J-Bibins/dotfiles). The login themes are by [Darkkal44](https://github.com/Darkkal44/qylock) (GPL-3.0).
 
 # Rebuild guide
 
@@ -23,14 +24,17 @@ Written 2026-12-24. Everything needed to get back to this setup from a blank dis
 sudo pacman -Syu --needed git
 git clone https://github.com/RohitPhaniramSakamuri/dotfiles ~/arch-setup && cd ~/arch-setup
 bash install.sh system      # packages, settings, services; then restart
+# after the restart, log in, open a terminal with Super+Q, then: cd ~/arch-setup
 bash install.sh hardware    # from the Hyprland desktop: fans, lights, battery, mic
 bash install.sh check       # should end with "Everything matches the kit."
 ```
 4. Do the few manual steps in section 4.
 
+Plug in the charger first. `system` takes about 10 to 20 minutes depending on your internet; press Enter at each question to accept the default. If it stops partway, run the same command again.
+
 **Changed something?** Run `bash ~/arch-setup/save.sh --push` to save and upload it (sign in first with `gh auth login`). If it uses a config folder that isn't in the `HOME_FILES` list inside `save.sh`, add it there first.
 
-`check` was run on the original machine and passed, and the files were test-restored to an empty folder. The full `system` and `hardware` steps have **not** been run on a blank install yet, so read any `FAILED` line before restarting.
+On 2026-12-24 the whole `system` step was run on a bare Arch system in an isolated folder, from a copy of this repo, and finished without failures. The driver, keyboard light and login screen parts of `hardware` were built there too. Only a real boot can test the rest (fan sensors, battery limit, microphone), so read any `FAILED` line before restarting.
 
 ---
 
@@ -104,9 +108,9 @@ Copies of the disk layout, bootloader, boot image, pacman, locale and zram files
 Inspired by [Alan-J-Bibins/dotfiles](https://github.com/Alan-J-Bibins/dotfiles), used with Alan's permission and adapted to this laptop.
 - **Hyprland:** `~/.config/hypr/rice/` has `looks`, `rules`, `binds` and `autostart`, loaded at the end of `hyprland.lua`. Remove those four `require` lines to go back to the plain desktop.
 - **Colours:** `waypaper` sets the wallpaper, then `~/.config/waypaper/apply-colors.sh` runs `wallust`, which fills in `~/.config/wallust/templates/`. Edit the templates, not the generated `colors.*` files.
-- **Wallpapers:** put images in `~/Pictures/Wallpapers`. A random one is chosen at each login. The kit saves only `City-Rain.png`.
+- **Wallpapers:** put images in `~/Pictures/Wallpapers`. A random one is chosen at each login. They are saved in this repo too.
 - **Shortcut map:** `rice/keys.py` reads Hyprland's live shortcuts, so new ones appear by themselves. Give each one a description: `"Section: What it does | extra, search, words"`. Shortcuts that belong to apps are in `rice/keys-extra.json`.
-- **Login screen:** `~/.config/sddm-rice/install.sh` installs it; add `undo` for the plain one. It follows the wallpaper through `/var/lib/sddm-rice`.
+- **Login screen:** `~/.config/sddm-rice/install.sh` downloads and installs the themes (they are not stored here); add `undo` for the plain one. `Main.qml` lists which themes can come up. To always show one, set `only=` in `theme.conf` and install again.
 - **Bar:** off by default to spare the OLED. `~/.config/waybar/bar.sh` shows it when the battery is at 20% or less; `Super+B` overrides it either way.
 - **RTX sleep:** Waybar's own brightness module kept the RTX awake, so the bar uses `~/.config/waybar/brightness.sh`. The bar and popup services, and small apps started with `~/.local/bin/on-radeon`, are kept on the Radeon for the same reason.
 - **Automatic lock:** `hypridle` dims the screen after 4 minutes, locks after 7 and turns it off after 8. Times are in `~/.config/hypr/hypridle.conf`. Stuck lock screen: `Ctrl+Alt+F3`, log in, `pkill -USR1 hyprlock`.
@@ -142,10 +146,8 @@ Inspired by [Alan-J-Bibins/dotfiles](https://github.com/Alan-J-Bibins/dotfiles),
 - [ ] **Headphones (Sony WH-CH720N):** `bluetoothctl`, then `pairable on`, `scan on`, `pair`, `trust` and `connect` with the address shown. Run `pairable on` first; without it the pairing wasn't saved. For calls, choose the laptop's mic to keep good sound quality.
 - [ ] **Chrome, Steam and YouTube Music:** sign in.
 - [ ] **Games:** set the launch option `mangohud prime-run %command%`. `mangohud` is the overlay; `prime-run` uses the RTX.
-- [ ] **Batman: Arkham Asylum:** start it once, close it, then copy `apps/batman/*.ini` into `BmGame/Config` in its Documents folder (under `steamapps/compatdata/35140/pfx/drive_c/users/steamuser/Documents/Square Enix/Batman Arkham Asylum GOTY`). They set 2560x1600 and 160 FPS. Your save should come back through Steam Cloud. If not, there's a copy in `apps/batman/SaveData`; it goes in `~/.local/share/Steam/userdata/<your id>/35140/remote`.
 
 ## 5. Still to do
-- **Batman at full resolution:** settings changed, not tried in the game. Log out and in once first.
 - **RTX under heavy load:** only 18 W of 75 W seen so far, so full gaming performance is unproven. Try a demanding game (Galactic Racer was the plan).
 - **CPU heat:** reached 100°C in a 24-second full load while the fans were still speeding up. Check where it settles in a long session. A custom fan curve is the fix if needed.
 - **Full-speed fan switch:** `bash ~/arch-migration/fans-max.sh` is written, but turning it on and off is untested. If the fans get stuck, restart.

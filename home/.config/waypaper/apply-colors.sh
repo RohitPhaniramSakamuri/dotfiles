@@ -8,10 +8,4 @@ pkill -USR1 -x kitty
 pkill -USR2 -x waybar
 swaync-client -rs >/dev/null 2>&1
 systemctl --user restart swayosd
-# Login screen (SDDM cannot read the home folder, so it gets copies)
-L=/var/lib/sddm-rice
-if [ -w $L ]; then
-    cp "$1" $L/background.new && chmod 644 $L/background.new && mv $L/background.new $L/background
-    install -m644 ~/.config/sddm-rice/theme.conf.user $L/theme.conf.user
-fi
 exit 0

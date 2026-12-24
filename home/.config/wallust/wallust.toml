@@ -16,4 +16,3 @@ wlogout   = { template = "gtk.css",       target = "~/.config/wlogout/colors.css
 zathura   = { template = "zathura",       target = "~/.config/zathura/colors" }
 music     = { template = "music.css",     target = "~/.config/youtube-music-theme.css" }
 keys      = { template = "gtk.css",       target = "~/.config/hypr/rice/colors-keys.css" }
-login     = { template = "login.conf",    target = "~/.config/sddm-rice/theme.conf.user" }

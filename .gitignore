@@ -1,3 +1,4 @@
 sources.tar.gz
 __pycache__/
 *.pyc
+apps/
