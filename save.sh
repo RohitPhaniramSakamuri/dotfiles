@@ -15,7 +15,7 @@ systemctl --user list-unit-files --state=enabled --no-legend | awk '{print $1}' 
 
 # System files: "restore" is copied back by install.sh, "reference" only holds machine-specific files to read
 sysfile() { local where=$1 f; shift; for f; do [ -r "$f" ] && install -Dm644 "$f" "system/$where$f"; done; }
-sysfile restore /etc/udev/rules.d/60-gpu-names.rules /etc/modprobe.d/legion-mic.conf /etc/modules-load.d/legion-laptop.conf /etc/legion_linux/settings.yaml
+sysfile restore /etc/systemd/system/battery-limit.service /etc/udev/rules.d/60-gpu-names.rules /etc/modprobe.d/legion-mic.conf /etc/modules-load.d/legion-laptop.conf /etc/legion_linux/settings.yaml
 sysfile reference /etc/fstab /etc/kernel/cmdline /etc/default/grub /etc/mkinitcpio.conf /etc/mkinitcpio.d/linux.preset /etc/mkinitcpio.d/linux-lts.preset /etc/grub.d/15_uki /etc/pacman.conf /etc/pacman.d/mirrorlist /etc/systemd/zram-generator.conf /etc/locale.conf /etc/locale.gen /etc/vconsole.conf /etc/hostname /etc/hosts /etc/X11/xorg.conf.d/00-keyboard.conf
 
 # Home files. ADD NEW RICE CONFIG HERE (paths relative to your home folder). Never add browser data, .ssh or anything with a login.
@@ -36,7 +36,7 @@ rm -rf home && mv home.new home
 # Scripts as plain files. The two driver projects go in one archive for the offline copy only (.gitignore);
 # install.sh downloads the exact versions in lists/sources.txt when the archive is missing
 rm -rf arch-migration && mkdir arch-migration
-find "$HOME/arch-migration" -maxdepth 1 -type f \( -name '*.sh' -o -name '*.ps1' -o -name '*.md' \) -exec cp -p {} arch-migration/ \;
+find "$HOME/arch-migration" -maxdepth 1 -type f \( -name '*.sh' -o -name '*.ps1' -o -name '*.md' \) ! -name finish-move.sh ! -name install-tools.sh -exec cp -p {} arch-migration/ \;
 v=$(for r in LenovoLegionLinux legion-kbd-rgb; do echo "$r $(git -C "$HOME/arch-migration/$r" remote get-url origin) $(git -C "$HOME/arch-migration/$r" rev-parse HEAD)"; done)
 if [ ! -f sources.tar.gz ] || [ "$v" != "$(cat lists/sources.txt 2>/dev/null)" ]; then
     tar -C "$HOME/arch-migration" --exclude='legion-kbd-rgb/linux/pkg' --exclude='legion-kbd-rgb/linux/src' --exclude='__pycache__' -czf sources.tar.gz LenovoLegionLinux legion-kbd-rgb || { echo 'FAILED  driver sources'; exit 1; }

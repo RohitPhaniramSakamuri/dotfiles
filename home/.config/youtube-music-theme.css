@@ -1,6 +1,6 @@
 /* YouTube Music in the wallpaper's colours. Written by wallust: edit ~/.config/wallust/templates/music.css instead */
 html:root, html[dark], html {
-  --bg: #060000; --fg: #F6EAE3; --accent: #8A7F7D; --accent2: #9BB6BD;
+  --bg: #151517; --fg: #FEF8F0; --accent: #B78886; --accent2: #95B6CD;
   --ytmusic-general-background: var(--bg) !important; --ytmusic-background: var(--bg) !important;
   --yt-spec-general-background-a: var(--bg) !important; --yt-spec-base-background: var(--bg) !important;
   --yt-spec-themed-blue: var(--accent) !important; --yt-spec-call-to-action: var(--accent) !important;

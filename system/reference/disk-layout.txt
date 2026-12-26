@@ -1,19 +1,18 @@
-NAME          SIZE FSTYPE LABEL       PARTLABEL                    MOUNTPOINTS
-zram0           4G swap   zram0                                    [SWAP]
-nvme0n1     953.9G                                                 
-├─nvme0n1p1   450M vfat   SYSTEM_DRV  EFI system partition         
-├─nvme0n1p2    16M                    Microsoft reserved partition 
-├─nvme0n1p3 365.5G ntfs   Windows-SSD Basic data partition         
-├─nvme0n1p4     2G ntfs   WINRE_DRV   Basic data partition         
-├─nvme0n1p5     1G vfat                                            /boot
-└─nvme0n1p6 584.9G ext4                                            /
+NAME          SIZE FSTYPE LABEL      PARTLABEL                    MOUNTPOINTS
+zram0           4G swap   zram0                                   [SWAP]
+nvme0n1     953.9G                                                
+├─nvme0n1p1   450M vfat   SYSTEM_DRV EFI system partition         
+├─nvme0n1p2    16M                   Microsoft reserved partition 
+├─nvme0n1p3 365.5G ext4   data       Basic data partition         /data
+├─nvme0n1p4     2G ntfs   WINRE_DRV  Basic data partition         
+├─nvme0n1p5     1G vfat                                           /boot
+└─nvme0n1p6 584.9G ext4                                           /
 
 BootCurrent: 0000
 Timeout: 0 seconds
-BootOrder: 0000,2001,0005,0003,2002,2003
+BootOrder: 0000,0001,2001,2002,2003
 Boot0000* Arch	HD(5,GPT,eca00804-b4f2-444d-8b9d-99ef666148d5,0x2dbf5000,0x200000)/\EFI\Arch\grubx64.efi
-Boot0003* EFI Hard Drive (SAMSUNG MZAL81T0HFLB-00BL2)	PciRoot(0x0)/Pci(0x2,0x1)/Pci(0x0,0x0)/NVMe(0x1,00-25-38-F2-61-CA-E7-98)/HD(5,GPT,eca00804-b4f2-444d-8b9d-99ef666148d5,0x2dbf5000,0x200000)RC
-Boot0005* Windows Boot Manager	HD(1,GPT,a2041341-a649-43a5-9a48-1078a68912df,0x800,0xe1000)/\EFI\Microsoft\Boot\bootmgfw.efi57494e444f5753000100000088000000780000004200430044004f0042004a004500430054003d007b00390064006500610038003600320063002d0035006300640064002d0034006500370030002d0061006300630031002d006600330032006200330034003400640034003700390035007d00000000000100000010000000040000007fff0400
+Boot0001* EFI Hard Drive (SAMSUNG MZAL81T0HFLB-00BL2)	PciRoot(0x0)/Pci(0x2,0x1)/Pci(0x0,0x0)/NVMe(0x1,00-25-38-F2-61-CA-E7-98)/HD(5,GPT,eca00804-b4f2-444d-8b9d-99ef666148d5,0x2dbf5000,0x200000)RC
 Boot2001* EFI USB Device	RC
 Boot2002* EFI DVD/CDROM	RC
 Boot2003* EFI Network	RC

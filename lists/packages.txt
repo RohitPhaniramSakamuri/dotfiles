@@ -76,8 +76,10 @@ python-darkdetect
 python-pillow
 python-pyqt6
 python-yaml
+qt6-5compat
 rofi
 rofimoji
+rsync
 satty
 sddm
 slurp

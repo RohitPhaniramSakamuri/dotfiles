@@ -14,10 +14,12 @@ The look is inspired by [Alan-J-Bibins/dotfiles](https://github.com/Alan-J-Bibin
 
 **This repo is public.** Check new files for passwords, keys and personal details before uploading them.
 
-Written 2026-12-24. Everything needed to get back to this setup from a blank disk.
+Updated 2026-12-26. Everything needed to reinstall this setup.
+
+**Don't wipe the whole disk.** `/data` (partition 3, labelled `data`) holds personal files and must survive a reinstall. Section 2 shows which partitions to format.
 
 ## Quick version
-1. **Before wiping:** do the checklist in section 1.
+1. **Before reinstalling:** do the checklist in section 1.
 2. **Install Arch** with `archinstall`, using the answers in section 2.
 3. **Get this repo and run it.** No GitHub sign-in needed:
 ```bash
@@ -38,15 +40,15 @@ On 2026-12-24 the whole `system` step was run on a bare Arch system in an isolat
 
 ---
 
-## 1. Before you wipe anything
-- [ ] **Update the BIOS from Windows first.** You have `T3CN37WW`; the latest on 2026-12-24 was `T3CN41WW`. See section 7.
+## 1. Before you reinstall
 - [ ] Run `bash ~/arch-setup/save.sh --push`, then check on GitHub that the latest files are there.
 - [ ] Also copy `~/arch-setup.tar.gz` to a USB stick, as an offline copy. Copy the archive, not the folder: USB sticks can't store some of the file names inside.
-- [ ] Copy any personal files. The kit holds settings only, **not** documents, downloads, Chrome data or games.
+- [ ] Copy any personal files that are not on `/data`: everything in your home folder gets erased, including hidden folders such as `~/.ssh`. The kit holds settings only, **not** documents, projects, keys, logins, Chrome data or games.
+- [ ] `/data` is on the same SSD, so it is **not a backup**. Keep a copy of anything important on another device.
 - [ ] Check that Chrome sync is on, and that you know your Wi-Fi password.
 - [ ] Keep the Ventoy USB stick. It may hold the only copy of the Windows installer, Windows drivers, Lenovo boot files and colour profiles.
 
-**What wiping Windows costs you:** the easy way to update the BIOS, Lenovo Vantage, and the built-in recovery partition. The Windows licence key is stored in the laptop's firmware, so wiping the disk doesn't remove it.
+Windows was removed on 2026-12-26. Its licence key is stored in the laptop's firmware, so it isn't lost.
 
 ## 2. Installing Arch
 **BIOS:** Secure Boot **off**, graphics in **hybrid** mode (Radeon runs the desktop, RTX on demand). Boot the Arch ISO from the Ventoy stick with the charger plugged in. For Wi-Fi, use `iwctl`.
@@ -55,9 +57,11 @@ On 2026-12-24 the whole `system` step was run on a bare Arch system in an isolat
 
 | Question | Answer |
 |---|---|
-| Disk | Whole disk, wiped (**this erases Windows too**) |
-| Boot partition | FAT32 at `/boot`. It was 1 GB; 2 GB gives more room for two kernels |
-| Root | ext4, no separate home |
+| Disk | **Manual partitioning.** Never the automatic "best-effort" layout, which erases the whole disk |
+| Partition 5 (1 GB) | Format as FAT32, mount at `/boot`, mark as the boot/EFI partition |
+| Partition 6 (585 GB) | Format as ext4, mount at `/`, no separate home |
+| Partition 3 (365 GB, ext4, labelled `data`) | **Leave alone: don't format or delete it** |
+| Partitions 1, 2 and 4 | Small Windows leftovers. Leave alone |
 | Bootloader | GRUB, with unified kernel images **on** |
 | Swap | zram |
 | Kernels | `linux` **and** `linux-lts` |
@@ -68,7 +72,16 @@ On 2026-12-24 the whole `system` step was run on a bare Arch system in an isolat
 | Profile | Minimal; the kit installs Hyprland and SDDM |
 | Extra repository | multilib |
 
+**Before you confirm,** check that only partitions 5 and 6 are set to be formatted. `lsblk -o NAME,SIZE,FSTYPE,LABEL` shows which is which.
+
 **Use the same username, `phani`,** or some saved paths won't match.
+
+**After the first start, connect `/data` again** (run once):
+```bash
+echo 'LABEL=data /data ext4 rw,noatime,nofail 0 2' | sudo tee -a /etc/fstab
+sudo mkdir -p /data && sudo systemctl daemon-reload && sudo mount /data && df -h /data
+```
+`nofail` lets Arch start even if that partition has a problem.
 
 Worth considering this time:
 - **btrfs + snapshots:** undo a bad update from the boot menu. This setup has no snapshots.
@@ -130,7 +143,7 @@ Inspired by [Alan-J-Bibins/dotfiles](https://github.com/Alan-J-Bibins/dotfiles),
 | Copilot key or `Super+/` | Searchable map of every shortcut |
 
 ### Services
-- **System:** bluetooth, NetworkManager, sddm, power-profiles-daemon, nvidia-powerd, cups, fstrim.timer, systemd-timesyncd, legion-kbd-rgb-firmware (socket and shutdown).
+- **System:** bluetooth, NetworkManager, sddm, power-profiles-daemon, nvidia-powerd, cups, fstrim.timer, systemd-timesyncd, battery-limit, legion-kbd-rgb-firmware (socket and shutdown).
 - **User:** easyeffects, legion-kbd-rgb, PipeWire, bar-auto, swaync, swayosd, cliphist, hyprpolkitagent, hypridle.
 
 ### Packages (`lists/`)
@@ -138,7 +151,7 @@ Inspired by [Alan-J-Bibins/dotfiles](https://github.com/Alan-J-Bibins/dotfiles),
 - **LenovoLegionLinux v0.2.0** (fan driver, through DKMS) and **legion-kbd-rgb 1.1.2-14** aren't in the Arch repos. `install.sh` downloads the exact versions listed in `lists/sources.txt`. The offline archive includes their source.
 
 ### Hardware settings
-- **Battery limit:** `Long_Life`. It survived a restart when checked.
+- **Battery limit:** `Long_Life`, set at every start by `battery-limit.service`, because it was once found switched back to fast charging. For one full charge: `echo Standard | sudo tee /sys/class/power_supply/BAT1/charge_types`.
 - **Mic volume:** 40%. It clips at 100%.
 
 ## 4. Manual steps after the scripts
@@ -151,8 +164,8 @@ Inspired by [Alan-J-Bibins/dotfiles](https://github.com/Alan-J-Bibins/dotfiles),
 - **RTX under heavy load:** only 18 W of 75 W seen so far, so full gaming performance is unproven. Try a demanding game (Galactic Racer was the plan).
 - **CPU heat:** reached 100°C in a 24-second full load while the fans were still speeding up. Check where it settles in a long session. A custom fan curve is the fix if needed.
 - **Full-speed fan switch:** `bash ~/arch-migration/fans-max.sh` is written, but turning it on and off is untested. If the fans get stuck, restart.
-- **Not tested:** HDMI and USB-C video, wired headphones, Ethernet with a cable, and how your mic sounds to other people.
-- **No firewall** is active.
+- **Not tested:** HDMI and USB-C video, wired headphones, and how your mic sounds to other people.
+- **No firewall** is active. To add one: `sudo pacman -Syu --needed ufw`, then `sudo ufw default deny incoming && sudo ufw enable && sudo systemctl enable ufw`.
 
 ## 6. Problems and differences from Windows
 | Item | State |
@@ -168,11 +181,15 @@ Inspired by [Alan-J-Bibins/dotfiles](https://github.com/Alan-J-Bibins/dotfiles),
 
 ## 7. BIOS updates without Windows
 - Lenovo only provides this laptop's BIOS as a **Windows program**. On 2026-12-24 it wasn't on Linux's firmware service (LVFS).
-- **`T3CN41WW` is newer than your `T3CN37WW`.** Versions 39 and 40 fix security vulnerabilities, so install it from Windows before wiping. Keep the charger in and don't interrupt it. Download: <https://pcsupport.lenovo.com/products/laptops-and-netbooks/legion-series/legion-5-15agp11/83q6/downloads>
-- **After any BIOS update:** settings can reset. Check that Secure Boot is off, graphics are hybrid and Arch is first in the boot order. Then run `bash install.sh check`.
-- **Once Windows is gone,** check from Linux now and then:
+- **`T3CN41WW` was installed on 2026-12-26,** the latest at the time. Sleep, fans, graphics, screen, Wi-Fi, Bluetooth and webcam were checked afterwards. New versions: <https://pcsupport.lenovo.com/products/laptops-and-netbooks/legion-series/legion-5-15agp11/83q6/downloads>
+- **After any BIOS update:** settings can reset. Check that Secure Boot is off and graphics are hybrid, then run `bash install.sh check`.
+- **The update to `T3CN41WW` deleted the Arch startup entry.** Arch still started through the drive's fallback entry (`F12`, then the SSD). To put it back in first place:
 ```bash
-sudo pacman -S --needed fwupd
+sudo efibootmgr -c -d /dev/nvme0n1 -p 5 -L Arch -l '\EFI\Arch\grubx64.efi'
+```
+- **Check from Linux** now and then:
+```bash
+sudo pacman -Syu --needed fwupd
 fwupdmgr refresh && fwupdmgr get-updates
 ```
 - If nothing is offered, put Windows on a **separate** USB SSD or spare drive and run Lenovo's updater there. **Don't** use BIOS files or guides for other models, including the Legion Go.
@@ -189,4 +206,4 @@ fwupdmgr refresh && fwupdmgr get-updates
 - **Useful commands:** `bash ~/arch-migration/hwcheck.sh` (hardware check), `easyeffects -b 1` / `-b 2` (sound effects off / on), `legion-kbd-rgb --help` (lights).
 
 ## 9. Going back to Windows
-Boot the Ventoy stick, choose `Windows.iso`, and install Home. It should activate by itself from the key in the firmware. Drivers are in `legion-backup` on the stick; graphics drivers come from NVIDIA and AMD.
+Windows needs space of its own, and the only partition set aside is `/data`, so **move your files off it first**. Then boot the Ventoy stick, choose `Windows.iso`, and install Home. It should activate by itself from the key in the firmware. Drivers are in `legion-backup` on the stick; graphics drivers come from NVIDIA and AMD.

@@ -8,3 +8,4 @@ UUID=445e700a-cee9-4cb5-a927-55a4a5ced322	/         	ext4      	rw,relatime	0 1
 # /dev/nvme0n1p5
 UUID=4A17-1790      	/boot     	vfat      	rw,relatime,fmask=0177,dmask=0077,codepage=437,iocharset=ascii,shortname=mixed,utf8,errors=remount-ro	0 2
 
+LABEL=data /data ext4 rw,noatime,nofail 0 2

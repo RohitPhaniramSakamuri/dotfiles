@@ -1,0 +1,12 @@
+[Unit]
+Description=Limit battery charging to protect the battery
+ConditionPathExists=/sys/class/power_supply/BAT1/charge_types
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# Windows can switch this back to fast charging, so it is set at every start
+ExecStart=/usr/bin/sh -c 'echo Long_Life > /sys/class/power_supply/BAT1/charge_types && grep -qF "[Long_Life]" /sys/class/power_supply/BAT1/charge_types'
+
+[Install]
+WantedBy=multi-user.target

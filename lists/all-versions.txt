@@ -740,6 +740,7 @@ python-yaml 6.0.5-1
 qhull 2020.2-6
 qoi r350.4461cc3-1
 qqc2-desktop-style 6.33.0-1
+qt6-5compat 6.12.1-1
 qt6-base 6.12.1-2
 qt6-declarative 6.12.1-1
 qt6-graphs 6.12.1-1
@@ -756,6 +757,7 @@ readline 8.3.6-1
 rnnoise 1:0.2-1
 rofi 2.1.2-1
 rofimoji 6.8.0-1
+rsync 3.5.2-3
 rubberband 4.0.0-2
 rust 1:1.100.1-2
 satty 0.23.0-1

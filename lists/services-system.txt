@@ -1,4 +1,5 @@
 cups.path
+battery-limit.service
 bluetooth.service
 cups.service
 getty@.service
