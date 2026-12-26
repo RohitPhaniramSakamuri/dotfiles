@@ -61,3 +61,6 @@ GRUB_DISABLE_RECOVERY=true
 # functionality install os-prober and uncomment to detect and include other
 # operating systems.
 #GRUB_DISABLE_OS_PROBER=false
+
+# No firmware startup entries in the menu
+GRUB_DISABLE_BOOTNEXT=true

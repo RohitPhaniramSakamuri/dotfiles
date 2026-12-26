@@ -50,6 +50,7 @@ system() {
     echo '== Drivers =='
     local k v; for k in /usr/lib/modules/*/pkgbase; do v=$(basename "$(dirname "$k")"); modinfo -k "$v" nvidia >/dev/null 2>&1 && echo "OK      NVIDIA for $v" || die "no NVIDIA driver for $v, do not restart yet"; done
     sudo mkinitcpio -P || die 'boot images, do not restart yet'
+    sudo bash arch-migration/boot-menu.sh || echo 'NOTE    boot menu left as it was; Arch still starts'
     echo; echo 'Done. Restart, log in to Hyprland, then run: bash install.sh hardware'
 }
 
@@ -89,6 +90,7 @@ check() {
     for f in "${SERVICES[@]}" legion-kbd-rgb-firmware.socket legion-kbd-rgb-firmware-shutdown.service; do t "service $f" "systemctl is-enabled $f"; done
     for f in legion-kbd-rgb easyeffects "${RICE[@]}"; do t "user service $f running" "systemctl --user is-active $f"; done
     for f in /usr/lib/modules/*/pkgbase; do v=$(basename "$(dirname "$f")"); t "NVIDIA + fan drivers for $v" "modinfo -k $v nvidia && modinfo -k $v legion-laptop"; done
+    t 'boot menu: Linux first, then LTS' '[ "$(grep -oE "arch-linux(-lts)?\.efi$" /etc/grub.d/15_uki | paste -sd,)" = arch-linux.efi,arch-linux-lts.efi ]'
     t 'fan sensors' 'grep -lx legion_hwmon /sys/class/hwmon/hwmon*/name'
     t 'GPU names' '[ -e /dev/dri/amd-igpu ] && [ -e /dev/dri/nvidia-dgpu ]'
     t 'battery limit' "grep -q '\[Long_Life\]' /sys/class/power_supply/BAT1/charge_types"

@@ -1,8 +1,15 @@
 #! /bin/sh
+# Fixed names and order. The first entry starts by itself (GRUB_DEFAULT=0).
 set -e
-
-cat << EOF
-if [ "\$grub_platform" = "efi" ]; then
-  uki
-fi
-EOF
+uuid=$(grub-probe --target=fs_uuid /boot)
+entry() {
+    [ -s "/boot/EFI/Linux/$2" ] || return 0
+    cat << EOT
+menuentry '$1' --class arch --id '$2' {
+    search --no-floppy --fs-uuid --set=root $uuid
+    chainloader /EFI/Linux/$2
+}
+EOT
+}
+entry 'Arch Linux' arch-linux.efi
+entry 'Arch Linux [LTS]' arch-linux-lts.efi

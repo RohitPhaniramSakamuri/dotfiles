@@ -100,6 +100,8 @@ Worth considering this time:
 
 Copies of the disk layout, bootloader, boot image, pacman, locale and zram files are in `system/reference/`, to read only. Changes from stock pacman: `Color` and `multilib` on.
 
+**Boot menu:** `arch-migration/boot-menu.sh` puts `Arch Linux` first, so it starts by itself after 5 seconds, and `Arch Linux [LTS]` second. Without it GRUB picks the order and gives both the same name. `install.sh system` runs it. Undo: `sudo bash ~/arch-migration/boot-menu.sh undo`.
+
 ### Home files (`home/`)
 | File | What was added |
 |---|---|
@@ -197,7 +199,7 @@ fwupdmgr refresh && fwupdmgr get-updates
 
 ## 8. Good to know
 - **Update everything together:** `sudo pacman -Syu`, never `pacman -Sy something`. Restart after a kernel or NVIDIA update. Check <https://archlinux.org/news/> first.
-- **An update broke something?** Choose `linux-lts` in the boot menu.
+- **An update broke something?** Choose `Arch Linux [LTS]` in the boot menu.
 - **Never choose "performance" in software on the LTS kernel.** There it means Lenovo's Extreme mode; on the normal kernel that is called `max-power`. Avoid both: Extreme made a different Legion shut off. `Fn+Q` is fine.
 - **Fan driver after a big kernel update:** if fan speeds disappear, the driver may need a newer version from <https://github.com/johnfanv2/LenovoLegionLinux>.
 - **Legion app:** leave overclocking, power limits, "Lock fan controller", hybrid mode and boot logo alone.
