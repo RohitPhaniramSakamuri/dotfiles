@@ -35,7 +35,13 @@ system() {
     local b; b=$HOME/before-restore-$(date +%Y%m%d-%H%M%S); mkdir -p "$b"
     (cd home && find . \( -type f -o -type l \) -printf '%P\n') | while read -r f; do [ -e "$HOME/$f" ] && (cd "$HOME" && cp -a --parents "$f" "$b/"); done
     rmdir "$b" 2>/dev/null || echo "your previous files are in $b"
-    cp -a home/. "$HOME/" || die 'home files'
+    # Pictures and Videos live on the data drive when it is connected; a folder that already has files is left alone
+    local d; for d in Pictures Videos; do
+        [ -d "/data/$d" ] && [ ! -L "$HOME/$d" ] || continue
+        rmdir "$HOME/$d" 2>/dev/null; [ -e "$HOME/$d" ] && echo "NOTE    ~/$d has files, not linked to /data/$d" || ln -s "/data/$d" "$HOME/$d"
+    done
+    # tar, because cp refuses to copy into a linked folder
+    tar -C home -cf - . | tar -C "$HOME" --keep-directory-symlink --no-overwrite-dir -xpf - || die 'home files'
     if [ -d "$HOME/arch-migration" ]; then echo '~/arch-migration already exists, left alone'; else cp -a arch-migration "$HOME/" && sources "$HOME/arch-migration" || die 'arch-migration'; fi
     echo '== Services =='
     sudo systemctl enable "${SERVICES[@]}" || die 'services'
