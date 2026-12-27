@@ -70,7 +70,8 @@
 }
 
 .notification-row .notification-background .notification.critical {
-  /* Critical Priority Notification */
+  /* Critical Priority Notification: solid, so it stays readable over video */
+  background: @noti-bg;
 }
 
 .notification-row .notification-background .notification .notification-action, .notification-row .notification-background .notification .notification-default-action {

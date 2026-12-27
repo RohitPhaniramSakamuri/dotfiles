@@ -126,7 +126,8 @@ Inspired by [Alan-J-Bibins/dotfiles](https://github.com/Alan-J-Bibins/dotfiles),
 - **Wallpapers:** put images in `~/Pictures/Wallpapers`. A random one is chosen at each login. They are saved in this repo too.
 - **Shortcut map:** `rice/keys.py` reads Hyprland's live shortcuts, so new ones appear by themselves. Give each one a description: `"Section: What it does | extra, search, words"`. Shortcuts that belong to apps are in `rice/keys-extra.json`.
 - **Login screen:** `~/.config/sddm-rice/install.sh` downloads and installs the themes (they are not stored here); add `undo` for the plain one. `Main.qml` lists which themes can come up. To always show one, set `only=` in `theme.conf` and install again.
-- **Bar:** off by default to spare the OLED. `~/.config/waybar/bar.sh` shows it when the battery is at 20% or less; `Super+B` overrides it either way.
+- **Bar:** off by default to spare the OLED. `~/.config/waybar/bar.sh` shows it when the battery reaches 20%, 15%, 10% and 5%; `Super+B` overrides it until the next of those levels.
+- **Battery warning:** the same script shows a popup at 15%, 10% and 5%. Its percentage is live, and it stays until you close it or plug in. Change the levels in `BAR_AT` and `WARN_AT` at the top of the script.
 - **RTX sleep:** Waybar's own brightness module kept the RTX awake, so the bar uses `~/.config/waybar/brightness.sh`. The bar and popup services, and small apps started with `~/.local/bin/on-radeon`, are kept on the Radeon for the same reason.
 - **Automatic lock:** `hypridle` dims the screen after 4 minutes, locks after 7 and turns it off after 8. Times are in `~/.config/hypr/hypridle.conf`. Stuck lock screen: `Ctrl+Alt+F3`, log in, `pkill -USR1 hyprlock`.
 
